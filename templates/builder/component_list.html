@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Комплектующие{% endblock %}
+{% block content %}
+<h1>Каталог комплектующих</h1>
+<p>Фильтр:
+<a href="{% url 'component_list' %}">Все</a>
+{% for category in categories %} · <a href="?category={{ category.code }}">{{ category.name }}</a>{% endfor %}
+</p>
+{% for component in components %}
+<div class="card">
+  <strong>{{ component.name }}</strong> — {{ component.price }} ₽
+  <p class="muted">{{ component.category.name }} · {{ component.manufacturer }}</p>
+  <pre>{{ component.specifications|pprint }}</pre>
+</div>
+{% empty %}<p>Каталог пуст. Добавьте категории и комплектующие в <a href="/admin/">админ-панели</a>.</p>{% endfor %}
+{% endblock %}

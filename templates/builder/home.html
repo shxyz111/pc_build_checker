@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Главная — PC Build Checker{% endblock %}
+{% block content %}
+<h1>Подбор комплектующих для ПК</h1>
+<p>Создавайте конфигурации, проверяйте базовую совместимость и рассчитывайте стоимость сборки.</p>
+<div class="card">
+  <h2>Начните с каталога</h2>
+  <p><a href="{% url 'component_list' %}">Открыть комплектующие →</a></p>
+  {% if user.is_authenticated %}<p><a href="{% url 'build_create' %}">Создать сборку →</a></p>{% else %}
+  <p><a href="/accounts/login/">Войдите</a>, чтобы создавать собственные сборки.</p>{% endif %}
+</div>
+<h2>Категории</h2>
+<ul>{% for category in categories %}<li>{{ category.name }}</li>{% empty %}<li>Категории пока не добавлены. Добавьте их через админ-панель.</li>{% endfor %}</ul>
+{% endblock %}

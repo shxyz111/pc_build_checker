@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ build.name }}</h1>
+<p>Бюджет: <strong>{{ build.budget }} ₽</strong></p>
+<h2>Комплектующие</h2>
+{% for item in build.items.all %}
+<div class="card">
+  {{ item.component.name }} × {{ item.quantity }} — {{ item.component.price }} ₽ за шт.
+  <form method="post" action="{% url 'build_remove_item' build.pk item.pk %}">{% csrf_token %}<button type="submit">Удалить</button></form>
+</div>
+{% empty %}<p>Пока ничего не добавлено.</p>{% endfor %}
+<h3>Добавить комплектующее</h3>
+<form method="post" action="{% url 'build_add_item' build.pk %}">{% csrf_token %}{{ item_form.as_p }}<button type="submit">Добавить</button></form>
+<div class="card">
+  <h2>Результат проверки</h2>
+  <p>Общая стоимость: <strong>{{ report.total }} ₽</strong></p>
+  {% if report.within_budget %}<p class="ok">В пределах бюджета. Остаток: {{ report.remaining }} ₽</p>
+  {% else %}<p class="bad">Бюджет превышен на {{ report.over_budget }} ₽ (остаток отрицательный).</p>{% endif %}
+  {% if report.budget_usage_percent != None %}<p>Использовано бюджета: {{ report.budget_usage_percent }}%</p>{% endif %}
+  {% if report.is_compatible %}<p class="ok">Ошибок совместимости не обнаружено в проверяемых правилах.</p>
+  {% else %}<p class="bad"><strong>Проблемы совместимости:</strong></p><ul>{% for error in report.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+  {% if report.warnings %}<p><strong>Предупреждения:</strong></p><ul>{% for warning in report.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>{% endif %}
+</div>
+{% endblock %}

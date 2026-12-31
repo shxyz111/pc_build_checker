@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Мои сборки</h1>
+<p><a href="{% url 'build_create' %}">+ Создать сборку</a></p>
+{% for build in builds %}
+<div class="card"><a href="{% url 'build_detail' build.pk %}"><strong>{{ build.name }}</strong></a>
+<p>Бюджет: {{ build.budget }} ₽ · Стоимость: {{ build.total_price }} ₽</p></div>
+{% empty %}<p>У вас пока нет сборок.</p>{% endfor %}
+{% endblock %}
